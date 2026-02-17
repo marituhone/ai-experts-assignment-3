@@ -1,4 +1,4 @@
-# AI Experts Assignment (Python)
+x`x# AI Experts Assignment (Python)
 
 This assignment evaluates your ability to:
 
@@ -62,3 +62,26 @@ Create `EXPLANATION.md` (max 250 words) containing:
 ## Submission
 
 - Submit a public GitHub repository URL containing your solution to the Google form link provided.
+
+
+## Running tests
+
+**Locally**:
+
+Install pinned dependencies and run pytest:
+
+```bash
+python -m venv .venv #create virtual environment
+.\.venv\Scripts\activate # activate virtual env
+python -m pip install -r requirements.txt
+python -m pytest -v
+```
+
+**With Docker**:
+
+Build image and run tests (image runs tests by default):
+
+```bash
+docker build -t ai-experts-assignment .
+docker run --rm ai-experts-assignment
+```
