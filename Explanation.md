@@ -11,8 +11,7 @@ resulting in an incorrect `Authorization: Bearer stale` header instead of the ex
 The refresh condition only triggered when:
 - `oauth2_token` was `None`, or
 - `oauth2_token` was an `OAuth2Token` instance **and** it was expired.
-- 
-It ignored dict-shaped tokens entirely, so expired dicts were treated as valid.
+- It ignored dict-shaped tokens entirely, so expired dicts were treated as valid.
 ## 3. Why does your fix actually solve it?
 
 We added `or isinstance(self.oauth2_token, dict)` to the refresh condition:
